@@ -1,0 +1,28 @@
+# Backend build output
+backend/target/
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+
+# Frontend copied into the backend jar by scripts/build.sh
+backend/src/main/resources/static/
+
+# Local database backups and logs
+backups/
+*.log
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local environment overrides
+.env
+.env.local
+
+# Published bundles (generated locally)
+*.bundle
+*.bundle.sha256

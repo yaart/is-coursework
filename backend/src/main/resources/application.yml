@@ -1,0 +1,55 @@
+server:
+  port: ${SERVER_PORT:18131}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: polyclinic-mis
+  datasource:
+    url: ${POSTGRES_URL:jdbc:postgresql://pg:5432/studs}
+    username: ${POSTGRES_USERNAME:}
+    password: ${POSTGRES_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:3}
+      minimum-idle: 1
+      connection-timeout: 10000
+      connection-init-sql: SET search_path TO clinic, public
+  jackson:
+    time-zone: Europe/Moscow
+    serialization:
+      write-dates-as-timestamps: false
+  sql:
+    init:
+      mode: never
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+  api-docs:
+    path: /v3/api-docs
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-jwt-secret-please-change-me-0123456789abcdef}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:18131,http://127.0.0.1:18131,http://localhost:5173,http://127.0.0.1:5173}
+  demo:
+    password: ${DEMO_PASSWORD:demo123}
+  login:
+    max-failures: ${LOGIN_MAX_FAILURES:5}
+    window-minutes: ${LOGIN_WINDOW_MINUTES:15}
+  scheduler:
+    holds-delay-ms: ${SCHEDULER_HOLDS_DELAY_MS:30000}
+    close-episodes-cron: ${SCHEDULER_CLOSE_EPISODES_CRON:0 0 3 * * *}
+  system-actor-login: ${SYSTEM_ACTOR_LOGIN:admin}
+
+logging:
+  level:
+    root: INFO
+    com.example.polyclinic: INFO
+    org.springframework.jdbc.core: WARN
